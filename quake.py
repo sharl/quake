@@ -559,9 +559,10 @@ class taskTray:
                 self.gl.load()
                 title = self.gl.get_title(None)
                 if ptitle != title:
-                    logger.debug(f'Update {title.replace("\n", " ")}')
+                    logger.info(f'Update {title.replace("\n", " ")}')
                     self.app.title = ptitle = title
                     self.sound_queue.put(Sound.WARNING)
+                    post({'hekoo': True, 'text': title})
             except Exception:
                 pass
 
