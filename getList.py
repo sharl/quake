@@ -30,7 +30,7 @@ class getList:
             data = []
             for d in r.json():
                 eid = int(d.get('eid', 0))
-                if d.get('ttl') == '震源・震度情報' and eid >= lw:
+                if d.get('ttl') in ['震源・震度情報', '遠地地震に関する情報'] and eid >= lw:
                     data.append(d)
             self.data = data
             gc.collect()
